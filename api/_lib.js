@@ -22,8 +22,17 @@ const DEFAULT_PAGE = {
 // 서버리스 함수가 다시 불릴 때 연결을 재사용한다.
 let clientPromise = null;
 async function getDb() {
-  const uri = process.env.MONGODB_URI;
+  // 붙여넣을 때 함께 들어가기 쉬운 공백, 줄바꿈, 따옴표, "MONGODB_URI=" 앞부분을 떼어 낸다.
+  const uri = (process.env.MONGODB_URI || '')
+    .replace(/\s+/g, '')
+    .replace(/^MONGODB_URI=/i, '')
+    .replace(/^["']+|["']+$/g, '');
   if (!uri) throw new Error('MONGODB_URI 환경 변수가 없습니다.');
+  if (!/^mongodb(\+srv)?:\/\//.test(uri)) {
+    // 값 자체는 로그에 남기지 않고 앞 몇 글자 모양만 알려 준다.
+    const shape = uri.slice(0, 12).replace(/[A-Za-z0-9]/g, 'x');
+    throw new Error(`MONGODB_URI가 mongodb+srv:// 로 시작하지 않습니다 (길이 ${uri.length}, 앞부분 모양 "${shape}")`);
+  }
   if (!clientPromise) {
     clientPromise = new MongoClient(uri).connect().catch((err) => {
       clientPromise = null;
