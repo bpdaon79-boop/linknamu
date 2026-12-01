@@ -59,6 +59,12 @@
   .bar-in .msg { flex: 1; font-size: 14px; color: var(--muted); }
   .msg.err { color: #B4442A; }
   .msg.ok { color: var(--green); }
+  .visits { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .visits td { padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  .visits tr:last-child td { border-bottom: 0; }
+  .visits td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; width: 64px; }
+  .visits td.bar { width: 45%; }
+  .visits .fill { height: 8px; border-radius: 4px; background: var(--green); min-width: 2px; }
   #login { max-width: 360px; margin: 60px auto; }
   #login form { display: grid; gap: 10px; }
   [hidden] { display: none !important; }
@@ -79,6 +85,12 @@
 <main id="editor" hidden>
   <h1>링크 관리</h1>
   <p class="sub">고친 뒤 아래 <b>저장하기</b>를 누르면 링크 페이지에 바로 반영됩니다. <a href="/" target="_blank" rel="noopener">링크 페이지 열기 ↗</a></p>
+
+  <h2>채널별 방문 수 <span class="sub" id="visit-total"></span></h2>
+  <div class="box">
+    <table class="visits" id="visits"></table>
+    <p class="sub" style="margin:10px 0 0">링크 페이지가 열릴 때 한 번씩 셉니다. 같은 창에서 새로고침한 것은 다시 세지 않아요. "바로 방문"은 주소를 직접 쳤거나, 카카오톡처럼 어디서 왔는지 알려주지 않는 앱에서 연 경우예요.</p>
+  </div>
 
   <h2>센터 정보</h2>
   <div class="box">
@@ -143,6 +155,7 @@ async function login(pw) {
     const data = await api('GET');
     store('lk-pw', pw);
     clicks = data.clicks || {};
+    drawVisits(data.visits || {});
     page = { profile: data.profile, links: data.links };
     $('login').hidden = true;
     $('editor').hidden = false;
@@ -153,6 +166,41 @@ async function login(pw) {
     password = '';
     $('login').hidden = false;
     $('login-msg').textContent = err.status === 401 ? '비밀번호가 맞지 않습니다.' : err.message;
+  }
+}
+
+const SOURCE_NAMES = {
+  instagram: '인스타그램', youtube: '유튜브', daangn: '당근', kakao: '카카오',
+  naver_place: '네이버 지도·플레이스', naver_blog: '네이버 블로그', naver: '네이버(기타)',
+  facebook: '페이스북·인스타 앱', google: '구글 검색', direct: '바로 방문', other: '기타',
+};
+
+function drawVisits(visits) {
+  const rows = Object.entries(visits).sort((a, b) => b[1] - a[1]);
+  const total = rows.reduce((s, [, n]) => s + n, 0);
+  const max = rows.length ? rows[0][1] : 0;
+  $('visit-total').textContent = `(전체 ${total.toLocaleString('ko-KR')}회)`;
+  const table = $('visits');
+  table.replaceChildren();
+  if (!rows.length) {
+    const tr = table.insertRow();
+    const td = tr.insertCell();
+    td.textContent = '아직 방문 기록이 없어요.';
+    td.className = 'sub';
+    return;
+  }
+  for (const [key, n] of rows) {
+    const tr = table.insertRow();
+    tr.insertCell().textContent = SOURCE_NAMES[key] || key;
+    const bar = tr.insertCell();
+    bar.className = 'bar';
+    const meter = document.createElement('div');
+    meter.className = 'fill';
+    meter.style.width = (max ? Math.round((n / max) * 100) : 0) + '%';
+    bar.append(meter);
+    const num = tr.insertCell();
+    num.className = 'n';
+    num.textContent = n.toLocaleString('ko-KR') + '회';
   }
 }
 

@@ -179,6 +179,42 @@ function countClick(id) {
   }
 }
 
+// 어느 채널에서 왔는지: 주소의 utm_source가 먼저, 없으면 이전 페이지 주소로 짐작한다.
+function visitSource() {
+  try {
+    const utm = new URLSearchParams(location.search).get('utm_source');
+    if (utm) return utm.toLowerCase();
+    const host = document.referrer ? new URL(document.referrer).hostname : '';
+    if (!host || host.endsWith('bpdaon.co.kr')) return 'direct';
+    if (/instagram\.com$/.test(host)) return 'instagram';
+    if (/facebook\.com$/.test(host)) return 'facebook';
+    if (/(youtube\.com|youtu\.be)$/.test(host)) return 'youtube';
+    if (/(daangn\.com|karrotmarket\.com)$/.test(host)) return 'daangn';
+    if (/kakao\.com$/.test(host)) return 'kakao';
+    if (/place\.naver\.com$|map\.naver\.com$/.test(host)) return 'naver_place';
+    if (/blog\.naver\.com$/.test(host)) return 'naver_blog';
+    if (/naver\.com$/.test(host)) return 'naver';
+    if (/google\./.test(host)) return 'google';
+    return 'other';
+  } catch {
+    return 'other';
+  }
+}
+
+// 한 번 열린 창에서는 한 번만 센다(새로고침은 다시 세지 않음).
+function countVisit() {
+  if (location.protocol === 'file:') return;
+  try {
+    if (sessionStorage.getItem('lk-visited')) return;
+    sessionStorage.setItem('lk-visited', '1');
+  } catch {}
+  const body = new Blob([JSON.stringify({ source: visitSource() })], { type: 'application/json' });
+  if (!(navigator.sendBeacon && navigator.sendBeacon('/api/visit', body))) {
+    fetch('/api/visit', { method: 'POST', body, keepalive: true }).catch(() => {});
+  }
+}
+countVisit();
+
 async function load() {
   if (location.protocol === 'file:') return render(FALLBACK);
   try {

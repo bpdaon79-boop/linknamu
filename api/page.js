@@ -22,6 +22,8 @@ module.exports = async (req, res) => {
       }
       const clicks = await db.collection('clicks').find({}).toArray();
       page.clicks = Object.fromEntries(clicks.map((c) => [c._id, c.count]));
+      const visits = await db.collection('visits').find({}).toArray();
+      page.visits = Object.fromEntries(visits.map((v) => [v._id, v.count]));
       return res.status(200).json(page);
     }
 
