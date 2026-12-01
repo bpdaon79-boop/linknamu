@@ -1,0 +1,11 @@
+{
+  "name": "linknamu",
+  "private": true,
+  "description": "부평다온재가복지센터 링크 모음 페이지",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mongodb": "^6.10.0"
+  }
+}

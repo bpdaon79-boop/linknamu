@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부평다온재가복지센터 | 링크 모음</title>
+<meta name="description" content="인천 부평 방문요양 부평다온재가복지센터의 전화·카카오톡 상담, 홈페이지, 인스타그램, 블로그 링크를 한곳에 모았습니다.">
+<meta property="og:title" content="부평다온재가복지센터">
+<meta property="og:description" content="인천 부평 방문요양 · 전화·카카오톡 상담과 소식을 한곳에서">
+<meta property="og:image" content="/logo.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --cream: #FBF5EC;
+    --card: #FFFFFF;
+    --green: #2F5D50;
+    --green-soft: #E3ECE7;
+    --coral: #E07A5F;
+    --ink: #2A2F2C;
+    --muted: #6B736E;
+    --line: #E8DFD2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .top {
+    background: var(--green);
+    height: 132px;
+    border-radius: 0 0 28px 28px;
+  }
+  main {
+    max-width: 520px;
+    margin: -76px auto 0;
+    padding: 0 16px 40px;
+    text-align: center;
+  }
+  .logo {
+    width: 112px; height: 112px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 4px solid var(--card);
+    box-shadow: 0 6px 18px rgba(47, 93, 80, .18);
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+  h1 {
+    font-family: 'Gowun Batang', serif;
+    font-size: 26px;
+    color: var(--green);
+    margin: 14px 0 4px;
+    word-break: keep-all;
+  }
+  .bio { margin: 0; color: var(--muted); font-size: 16px; word-break: keep-all; }
+  .links { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+  .links a {
+    display: flex; align-items: center; gap: 14px;
+    min-height: 64px;
+    padding: 12px 20px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 18px; font-weight: 500;
+    text-align: left;
+    transition: transform .12s, border-color .12s, box-shadow .12s;
+  }
+  .links a:hover, .links a:focus-visible {
+    border-color: var(--green);
+    box-shadow: 0 4px 14px rgba(47, 93, 80, .12);
+    transform: translateY(-1px);
+    outline: none;
+  }
+  .links li:first-child a {
+    background: var(--green); border-color: var(--green); color: #fff;
+  }
+  .links li:first-child a .icon { background: rgba(255, 255, 255, .16); }
+  .icon {
+    flex: none;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: var(--green-soft);
+    font-size: 20px;
+  }
+  .title { flex: 1; word-break: keep-all; }
+  .arrow { flex: none; opacity: .45; font-size: 18px; }
+  .address {
+    margin: 28px 0 0;
+    font-size: 14px; color: var(--muted);
+    word-break: keep-all;
+  }
+  footer { margin-top: 10px; font-size: 12px; color: #A39B8F; }
+  .loading .links { opacity: .4; }
+</style>
+</head>
+<body class="loading">
+<div class="top"></div>
+<main>
+  <img class="logo" src="logo.png" alt="부평다온재가복지센터 로고">
+  <h1 id="name">부평다온재가복지센터</h1>
+  <p class="bio" id="bio"></p>
+  <ul class="links" id="links"></ul>
+  <p class="address" id="address"></p>
+  <footer>© 부평다온재가복지센터</footer>
+</main>
+<script>
+// DB에 연결하지 못할 때(또는 파일을 그냥 열었을 때) 보여 줄 기본 내용
+const FALLBACK = {
+  profile: {
+    name: '부평다온재가복지센터',
+    bio: '인천 부평 방문요양 · 매일 09:00–18:00',
+    address: '인천 부평구 길주남로 155, 성진프라자 5층 502-1호',
+  },
+  links: [
+    { id: 'tel', icon: '📞', title: '전화 상담 032-715-8242', url: 'tel:0327158242' },
+    { id: 'kakao', icon: '💬', title: '카카오톡으로 상담하기', url: 'https://pf.kakao.com/_xgsxmxnX/chat' },
+    { id: 'home', icon: '🏠', title: '센터 홈페이지', url: 'https://www.bpdaon.co.kr/' },
+    { id: 'insta', icon: '📷', title: '인스타그램 @bupyeongdaon', url: 'https://www.instagram.com/bupyeongdaon/' },
+    { id: 'blog', icon: '📝', title: '네이버 블로그', url: 'https://blog.naver.com/bupyeongdaon' },
+    { id: 'map', icon: '📍', title: '오시는 길 (네이버 지도)', url: 'https://map.naver.com/p/search/%EB%B6%80%ED%8F%89%EB%8B%A4%EC%98%A8%EC%9E%AC%EA%B0%80%EB%B3%B5%EC%A7%80%EC%84%BC%ED%84%B0' },
+  ],
+};
+
+const SAFE_URL = /^(https?:\/\/|tel:|mailto:|sms:)/i;
+
+function render(page) {
+  const p = page.profile || {};
+  document.getElementById('name').textContent = p.name || FALLBACK.profile.name;
+  document.getElementById('bio').textContent = p.bio || '';
+  document.getElementById('address').textContent = p.address || '';
+  if (p.name) document.title = p.name + ' | 링크 모음';
+
+  const list = document.getElementById('links');
+  list.replaceChildren();
+  for (const link of page.links || []) {
+    if (!SAFE_URL.test(link.url || '')) continue;
+    const a = document.createElement('a');
+    a.href = link.url;
+    if (/^https?:/i.test(link.url)) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.addEventListener('click', () => countClick(link.id));
+
+    const icon = document.createElement('span');
+    icon.className = 'icon';
+    icon.textContent = link.icon || '🔗';
+    const title = document.createElement('span');
+    title.className = 'title';
+    title.textContent = link.title;
+    const arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.textContent = '›';
+    a.append(icon, title, arrow);
+
+    const li = document.createElement('li');
+    li.append(a);
+    list.append(li);
+  }
+  document.body.classList.remove('loading');
+}
+
+function countClick(id) {
+  if (location.protocol === 'file:' || !id) return;
+  const body = new Blob([JSON.stringify({ id })], { type: 'application/json' });
+  if (!(navigator.sendBeacon && navigator.sendBeacon('/api/click', body))) {
+    fetch('/api/click', { method: 'POST', body, keepalive: true }).catch(() => {});
+  }
+}
+
+async function load() {
+  if (location.protocol === 'file:') return render(FALLBACK);
+  try {
+    const res = await fetch('/api/page', { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    render(await res.json());
+  } catch {
+    render(FALLBACK);
+  }
+}
+load();
+</script>
+</body>
+</html>
