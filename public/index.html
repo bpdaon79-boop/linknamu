@@ -95,6 +95,7 @@
   }
   .title { flex: 1; word-break: keep-all; }
   .arrow { flex: none; opacity: .45; font-size: 18px; }
+  .count { flex: none; font-size: 12px; font-weight: 400; opacity: .6; white-space: nowrap; }
   .address {
     margin: 28px 0 0;
     font-size: 14px; color: var(--muted);
@@ -152,6 +153,7 @@ function render(page) {
     a.href = link.url;
     if (/^https?:/i.test(link.url)) { a.target = '_blank'; a.rel = 'noopener'; }
     a.addEventListener('click', () => countClick(link.id));
+    a.dataset.id = link.id;
 
     const icon = document.createElement('span');
     icon.className = 'icon';
@@ -162,7 +164,10 @@ function render(page) {
     const arrow = document.createElement('span');
     arrow.className = 'arrow';
     arrow.textContent = '›';
-    a.append(icon, title, arrow);
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = (clicks[link.id] || 0) + '회';
+    a.append(icon, title, count, arrow);
 
     const li = document.createElement('li');
     li.append(a);
@@ -171,8 +176,35 @@ function render(page) {
   document.body.classList.remove('loading');
 }
 
+// 링크별 클릭 수. 서버에서 받기 전에는 비어 있어 모두 0회로 보인다.
+let clicks = {};
+
+function showCounts() {
+  for (const a of document.querySelectorAll('#links a[data-id]')) {
+    a.querySelector('.count').textContent = (clicks[a.dataset.id] || 0) + '회';
+  }
+}
+
+async function loadClicks() {
+  if (location.protocol === 'file:') return;
+  try {
+    const res = await fetch('/api/click', { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    // 받는 사이에 누른 클릭은 서버 값에 이미 들어갔을 수 있으므로 더 큰 값을 쓴다.
+    for (const [id, n] of Object.entries(data.clicks || {})) {
+      clicks[id] = Math.max(Number(n) || 0, clicks[id] || 0);
+    }
+    showCounts();
+  } catch (err) {
+    console.warn('클릭 수를 불러오지 못했습니다.', err);
+  }
+}
+
 function countClick(id) {
   if (location.protocol === 'file:' || !id) return;
+  clicks[id] = (clicks[id] || 0) + 1;
+  showCounts();
   const body = new Blob([JSON.stringify({ id })], { type: 'application/json' });
   if (!(navigator.sendBeacon && navigator.sendBeacon('/api/click', body))) {
     fetch('/api/click', { method: 'POST', body, keepalive: true }).catch(() => {});
@@ -226,6 +258,7 @@ async function load() {
   }
 }
 load();
+loadClicks();
 </script>
 </body>
 </html>
