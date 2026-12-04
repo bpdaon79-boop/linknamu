@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>요양센터 콘텐츠 구독</title>
+<meta name="description" content="방문요양·재가복지센터 전용 콘텐츠 구독. 센터 이름이 들어간 숏츠·카드뉴스를 매주 보내드립니다. 전국 어디서나, 지역당 1곳.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="요양센터 콘텐츠 구독 — 우리 센터 홍보 콘텐츠, 매주 알아서">
+<meta property="og:description" content="센터 이름이 들어간 숏츠·카드뉴스를 매주 보내드립니다. 전국 어디서나 방문 없이, 시·군·구마다 1곳.">
+<meta property="og:url" content="https://link.bpdaon.co.kr/subscribe">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  따뜻하지만 단정한 서비스 소개 웹사이트: 원장님께 드리는 안내서
+   IDEA   매주 배달되는 콘텐츠 꾸러미: 휴대폰 화면 속 숏츠, 카드뉴스, 주간 일정표
+   PICTURE 센터 이름이 들어간 숏츠 휴대폰 + 카드뉴스 2장 + 월~목 일정 띠
+   COLOUR 햇살 노랑 #ffd23f 면, 먹색 글자, 신뢰 파랑 #2448d8 강조; 밤에는 짙은 갈색 위 노랑
+   TYPE   Gothic A1 800 제목 + Noto Sans KR 본문
+   LAYOUT 노란 첫 화면(제목·버튼 위, 그림 아래 가로), 흰 바탕 요금표 3열, 진행 일정, 안심, FAQ, 문의 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16130c);--ink:light-dark(#1d1a14,#f6efdc);--sun:light-dark(#ffd23f,#2b2410);--sunink:light-dark(#1d1a14,#ffd23f);--blue:light-dark(#2448d8,#8aa4ff);--soft:light-dark(#fff7d6,#221d12);--line:light-dark(#e7dfc6,#3a3220);--mute:light-dark(#5b5446,#c4b994);--card:light-dark(#ffffff,#1e1a11)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}
+.lead{font-size:17px;color:var(--mute);max-width:640px}
+nav{position:sticky;top:0;z-index:5;background:var(--sun);color:var(--sunink);border-bottom:1px solid color-mix(in srgb,var(--sunink) 15%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(5vw,16px)}
+.brand{font-family:"Gothic A1",sans-serif;font-weight:900;font-size:18px;margin-right:auto;text-decoration:none}
+.brand small{font-weight:700;font-size:13px;opacity:.7;margin-left:6px}
+.links{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;padding:6px 0}
+.links a:hover{text-decoration:underline}
+.hero{background:var(--sun);color:var(--sunink)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero p.sub{font-size:18px;margin:16px 0 24px;max-width:560px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+:root[data-theme=dark] .cta{color:#0d1440}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cta{color:#0d1440}}
+.cta.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.cta:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:14px}
+.facts b{display:block;font-family:"Gothic A1",sans-serif;font-size:24px;font-weight:800}
+.stage{margin-top:40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end}
+.phone{width:230px;aspect-ratio:9/18.5;background:#141414;border-radius:34px;padding:10px;box-shadow:0 18px 0 -6px color-mix(in srgb,#000 22%,transparent)}
+.screen{height:100%;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(170deg,#5b7cff,#203aa8 60%,#14246b);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 16px}
+.screen .tag{position:absolute;top:16px;left:16px;font-size:12px;background:#ffd23f;color:#1d1a14;padding:3px 9px;border-radius:99px;font-weight:700}
+.screen svg{position:absolute;inset:40px 0 auto 0;width:100%;height:55%}
+.screen h4{font-family:"Gothic A1",sans-serif;font-size:21px;line-height:1.25;margin:0 0 10px;font-weight:900;position:relative}
+.screen .who{font-size:12px;opacity:.9;border-top:1px solid #ffffff55;padding-top:8px;position:relative}
+.side{display:grid;gap:16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cn{aspect-ratio:1;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--sunink) 18%,transparent)}
+.cn.blue{background:#2448d8;color:#fff;border:0}
+.cn span{font-size:13px;font-weight:700;opacity:.75}
+.cn strong{font-family:"Gothic A1",sans-serif;font-size:clamp(18px,2.2vw,24px);line-height:1.25}
+.cn em{font-style:normal;font-size:12px;opacity:.8}
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.day{background:color-mix(in srgb,var(--sunink) 8%,transparent);border-radius:12px;padding:10px 12px;font-size:14px}
+.day b{display:block;font-size:13px;opacity:.7}
+.day.on{background:var(--sunink);color:var(--sun)}
+.note{font-size:13px;opacity:.75;margin-top:10px}
+.what{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.item{border-top:3px solid var(--ink);padding-top:14px}
+.item p{color:var(--mute);font-size:15px;margin-top:6px}
+.prices{background:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--blue);position:relative}
+.badge{position:absolute;top:-13px;left:24px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}
+:root[data-theme=dark] .badge{color:#0d1440}
+.plan .price{font-family:"Gothic A1",sans-serif;font-size:clamp(34px,4vw,44px);font-weight:900;margin:10px 0 0;white-space:nowrap}
+.plan .price small{font-size:16px;font-weight:700;color:var(--mute)}
+.plan .for{color:var(--mute);font-size:15px;margin:6px 0 16px}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:15px;flex:1}
+.plan li{padding-left:24px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+.plan li.no{color:var(--mute);text-decoration:line-through}
+.plan li.no::before{border:0;height:2px;width:10px;background:var(--mute);transform:none;top:.8em}
+.scroll{overflow-x:auto;margin-top:36px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:"Gothic A1",sans-serif;background:var(--ink);color:var(--bg)}
+td.n{white-space:nowrap}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px 24px;margin-top:22px;font-size:14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;counter-reset:s}
+.step{padding:0 18px 0 0;position:relative}
+.step .dot{width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--sunink);display:grid;place-items:center;font-weight:800;font-family:"Gothic A1",sans-serif;font-size:18px;position:relative;z-index:1;border:2px solid var(--ink)}
+.step::after{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:var(--ink)}
+.step:last-child::after{display:none}
+.step h3{margin:14px 0 6px;font-size:18px}
+.step p{color:var(--mute);font-size:15px}
+.safe{background:var(--ink);color:var(--bg)}
+.safe .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:28px}
+.grid2 h3{color:var(--sun)}
+:root[data-theme=dark] .grid2 h3{color:#8a6d00}
+.grid2 p{color:color-mix(in srgb,var(--bg) 78%,transparent);font-size:15px;margin-top:6px}
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.maker ul{margin:0;padding-left:20px;color:var(--mute)}
+.maker li{margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--mute);margin:0 0 16px}
+.faqs{max-width:860px;margin-top:20px}
+.ask{background:var(--sun);color:var(--sunink)}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.msg{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;font-size:15px;white-space:pre-line;border:1px solid color-mix(in srgb,var(--sunink) 18%,transparent)}
+#copied{font-size:14px;margin-left:8px}
+.contact{display:grid;gap:8px;margin:0 0 18px}
+.line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;text-decoration:none;min-height:44px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--sunink) 20%,transparent)}
+.line span{font-size:14px;width:4.5em;flex:none;opacity:.75}
+.line b{font-family:"Gothic A1",sans-serif;font-size:clamp(20px,2.6vw,26px);font-weight:800;white-space:nowrap}
+.line:hover b{text-decoration:underline}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:900px){.hero .top,.maker,.ask .wrap{grid-template-columns:minmax(0,1fr)}.what{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}.step:nth-child(2)::after{display:none}}
+@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.side{width:100%}}
+@media(max-width:600px){.links{display:none}.what,.grid2,.steps{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:20px}.phone{width:200px}}
+@media(prefers-reduced-motion:no-preference){.phone{animation:rise .8s ease-out both}@keyframes rise{from{transform:translateY(24px);opacity:0}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">다온 콘텐츠 구독<small>가칭</small></a>
+  <div class="links"><a href="tel:0327158242">032-715-8242</a><a href="#what">받는 것</a><a href="#price">요금</a><a href="#how">진행 방식</a><a href="#faq">자주 묻는 질문</a><a href="#ask">문의</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>우리 센터 홍보 콘텐츠,<br>매주 알아서 올라갑니다</h1>
+      <p class="sub">방문요양·재가복지센터 전용 콘텐츠 구독 서비스입니다. 숏츠와 카드뉴스에 센터 이름과 전화번호를 넣어 매주 보내드립니다. 전국 어디서나 방문 없이 전화·카카오톡으로 진행하고, 원장님은 확인만 하시면 됩니다.</p>
+      <div class="btns"><a class="cta" href="#price">요금 보기</a><a class="cta ghost" href="#ask">시범 고객 신청</a></div>
+    </div>
+    <div class="facts">
+      <div><b>매주 1회</b>정해진 요일 배달</div>
+      <div><b>지역당 1곳</b>시·군·구 단위 독점</div>
+      <div><b>게시 전 검수</b>원장님 확인 후 게시</div>
+    </div>
+  </div>
+
+  <div class="stage" aria-label="매주 받는 콘텐츠 예시">
+    <div class="phone"><div class="screen">
+      <span class="tag">이번 주 숏츠</span>
+      <svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <ellipse cx="100" cy="150" rx="78" ry="8" fill="#0b1650" opacity=".5"/>
+        <rect x="40" y="96" width="70" height="40" rx="10" fill="#ffd23f"/>
+        <rect x="40" y="96" width="70" height="12" rx="6" fill="#ffe680"/>
+        <circle cx="62" cy="70" r="16" fill="#f1c9a5"/><path d="M46 66a16 16 0 0 1 32 0z" fill="#e9e9e9"/>
+        <rect x="50" y="84" width="26" height="24" rx="8" fill="#ff8a5c"/>
+        <circle cx="136" cy="56" r="15" fill="#f1c9a5"/><path d="M121 52a15 15 0 0 1 30-2l-3 1z" fill="#3a2a20"/>
+        <path d="M122 72h28l6 64h-40z" fill="#ffffff"/><path d="M122 72h28l2 18h-32z" fill="#dfe6ff"/>
+        <path d="M124 84q-30 2-46 14" stroke="#f1c9a5" stroke-width="9" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h4>허리 안 다치고<br>어르신 일으키는 법</h4>
+      <div class="who">햇살재가복지센터 · 032-555-0100</div>
+    </div></div>
+    <div class="side">
+      <div class="cards">
+        <div class="cn blue"><span>카드뉴스</span><strong>장기요양 등급 신청, 이렇게 시작하세요</strong><em>햇살재가복지센터</em></div>
+        <div class="cn"><span>이달의 띠별 운세</span><strong>어르신과 함께 보는 1월 운세</strong><em>12띠 한 세트</em></div>
+      </div>
+      <div class="week">
+        <div class="day"><b>월</b>콘텐츠 제작</div>
+        <div class="day"><b>화</b>원장님 검수</div>
+        <div class="day"><b>수</b>수정 반영</div>
+        <div class="day on"><b>목</b>게시</div>
+      </div>
+      <p class="note">센터 이름·전화번호는 예시입니다. 실제로는 구독하신 센터 정보가 들어갑니다.</p>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="what"><div class="wrap">
+  <h2>매달 받으시는 것</h2>
+  <p class="lead">보호자와 어르신이 실제로 궁금해하는 주제로 만듭니다. 요양 현장을 운영하는 사람이 기획합니다.</p>
+  <div class="what">
+    <div class="item"><h3>숏츠 영상</h3><p>유튜브 숏츠·인스타 릴스용 세로 영상. 자막, 나레이션, 배경음악까지 완성본으로 드립니다.</p></div>
+    <div class="item"><h3>카드뉴스</h3><p>등급 신청, 서비스 이용법, 돌봄 팁을 카드 5~7장으로 정리합니다. 인스타·카카오톡 채널에 바로 올릴 수 있습니다.</p></div>
+    <div class="item"><h3>띠별 운세</h3><p>매달 12띠 운세 이미지 한 세트. 어르신과 보호자가 저장하고 공유하기 좋은 콘텐츠입니다.</p></div>
+    <div class="item"><h3>블로그 글</h3><p>네이버 블로그용 정보 글. 센터가 있는 지역 이름을 넣어 "OO시 방문요양", "OO구 방문요양" 검색에 걸리도록 씁니다.</p></div>
+  </div>
+</div></section>
+
+<section class="band prices" id="price"><div class="wrap">
+  <h2>요금</h2>
+  <p class="lead">모든 요금은 월 기준이며 부가세 별도입니다. 최소 3개월부터 시작합니다.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>기본</h3>
+      <p class="price">10만 원<small> / 월</small></p>
+      <p class="for">SNS를 처음 시작하는 센터</p>
+      <ul>
+        <li>카드뉴스 4편</li>
+        <li>띠별 운세 1세트</li>
+        <li>센터 로고·색상 맞춤</li>
+        <li class="no">숏츠 영상</li>
+        <li class="no">블로그 글</li>
+        <li class="no">대신 게시</li>
+      </ul>
+      <a class="cta ghost" href="#ask">기본으로 문의</a>
+    </div>
+    <div class="plan best">
+      <span class="badge">가장 많이 권해드려요</span>
+      <h3>표준</h3>
+      <p class="price">20만 원<small> / 월</small></p>
+      <p class="for">유튜브·인스타를 꾸준히 운영하려는 센터</p>
+      <ul>
+        <li>카드뉴스 4편</li>
+        <li>띠별 운세 1세트</li>
+        <li>숏츠 영상 4편</li>
+        <li>제목·설명·해시태그 작성</li>
+        <li class="no">블로그 글</li>
+        <li class="no">대신 게시</li>
+      </ul>
+      <a class="cta" href="#ask">표준으로 문의</a>
+    </div>
+    <div class="plan">
+      <h3>프리미엄</h3>
+      <p class="price">30만 원<small> / 월</small></p>
+      <p class="for">검색 유입까지 챙기고 싶은 센터</p>
+      <ul>
+        <li>표준 구성 전부</li>
+        <li>블로그 글 4편</li>
+        <li>예약 게시 대행</li>
+        <li>월간 성과 요약 1장</li>
+        <li>계절·제도 변경 특집 우선 제작</li>
+      </ul>
+      <a class="cta ghost" href="#ask">프리미엄으로 문의</a>
+    </div>
+  </div>
+
+  <div class="scroll"><table>
+    <thead><tr><th>항목</th><th>기본</th><th>표준</th><th>프리미엄</th></tr></thead>
+    <tbody>
+      <tr><td>카드뉴스</td><td class="n">4편</td><td class="n">4편</td><td class="n">4편</td></tr>
+      <tr><td>띠별 운세</td><td class="n">1세트</td><td class="n">1세트</td><td class="n">1세트</td></tr>
+      <tr><td>숏츠 영상</td><td>-</td><td class="n">4편</td><td class="n">4편</td></tr>
+      <tr><td>블로그 글</td><td>-</td><td>-</td><td class="n">4편</td></tr>
+      <tr><td>수정</td><td class="n">편당 1회</td><td class="n">편당 1회</td><td class="n">편당 2회</td></tr>
+      <tr><td>게시</td><td>직접 게시</td><td>직접 게시</td><td>예약 게시 대행</td></tr>
+      <tr><td>월 요금 (부가세 별도)</td><td class="n">10만 원</td><td class="n">20만 원</td><td class="n">30만 원</td></tr>
+    </tbody>
+  </table></div>
+  <div class="terms">
+    <p>시작할 때 센터 로고·색상·소개 문구를 받아 맞춤 틀을 만듭니다. 설정비는 받지 않습니다.</p>
+    <p>해지는 다음 달 시작 7일 전까지 말씀해 주시면 됩니다. 이미 만든 콘텐츠는 계속 쓰실 수 있습니다.</p>
+    <p>요금은 확정 전 안내용입니다. 시범 운영 결과에 따라 바뀔 수 있습니다.</p>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>시작은 이렇게 합니다</h2>
+  <p class="lead">상담부터 첫 게시까지 보통 2주 정도 걸립니다. 모든 과정은 전화·카카오톡·이메일로 진행하므로 어느 지역이든 똑같이 시작하실 수 있습니다.</p>
+  <div class="steps">
+    <div class="step"><div class="dot">1</div><h3>상담</h3><p>전화나 카카오톡으로 센터 지역과 운영 중인 채널, 원하시는 방향을 여쭙니다. 같은 시·군·구에 이미 구독 센터가 있는지도 확인합니다.</p></div>
+    <div class="step"><div class="dot">2</div><h3>센터 정보 받기</h3><p>로고, 대표 색, 전화번호, 센터의 강점을 받습니다. 사진은 어르신 동의를 받은 것만 씁니다.</p></div>
+    <div class="step"><div class="dot">3</div><h3>샘플 확인</h3><p>우리 센터 이름이 들어간 숏츠 1편을 먼저 보여드립니다. 마음에 드실 때 계약합니다.</p></div>
+    <div class="step"><div class="dot">4</div><h3>매주 배달</h3><p>월요일 제작, 화요일 카카오톡으로 검수 요청, 목요일 게시. 이 흐름이 매주 반복됩니다.</p></div>
+  </div>
+</div></section>
+
+<section class="band safe"><div class="wrap">
+  <h2>원장님이 걱정하실 부분은 미리 막아둡니다</h2>
+  <p class="lead">요양 콘텐츠는 일반 광고와 다르게 지켜야 할 것이 많습니다.</p>
+  <div class="grid2">
+    <div><h3>장기요양 광고 규제 검수</h3><p>본인부담금 면제·할인, 선물 제공처럼 수급자를 끌어들이는 표현은 쓰지 않습니다. 모든 글을 금지 표현 목록으로 한 번 더 검사합니다.</p></div>
+    <div><h3>게시 전 원장님 확인</h3><p>원장님이 확인하신 콘텐츠만 올라갑니다. 센터 이름으로 나가는 글이니 최종 결정은 원장님께 있습니다.</p></div>
+    <div><h3>한 지역에 한 센터만</h3><p>같은 지역의 경쟁 센터와 비슷한 콘텐츠가 올라가는 일이 없도록 시·군·구마다 한 곳만 받습니다. 먼저 신청하신 센터가 그 지역을 맡습니다.</p></div>
+    <div><h3>비밀번호는 받지 않습니다</h3><p>완성본을 보내드리고 직접 올리시는 것이 기본입니다. 게시 대행은 예약 게시 권한만 받아 진행합니다.</p></div>
+    <div><h3>어르신 사진과 개인정보</h3><p>동의서를 받은 사진만 사용합니다. 사진이 없어도 일러스트로 충분히 만들 수 있습니다.</p></div>
+    <div><h3>음악·글꼴·이미지 저작권</h3><p>상업적으로 써도 되는 음악, 글꼴, 이미지만 사용합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap maker">
+  <div>
+    <h2>요양센터 원장이 직접 만듭니다</h2>
+    <p class="lead">인천 부평에서 방문요양 센터를 운영하며, 우리 센터 채널에 매주 올리는 방식 그대로 만들어 드립니다. 보호자가 어떤 말에 반응하는지, 어떤 표현을 쓰면 안 되는지 현장에서 겪어 알고 있습니다.</p>
+    <p class="lead">실제 운영 중인 채널: 인스타그램 @bupyeongdaon</p>
+  </div>
+  <ul>
+    <li>보호자 돌봄 팁: 허리 보호, 이동 보조, 식사 도움</li>
+    <li>제도 안내: 등급 신청 절차, 방문요양과 요양병원의 차이</li>
+    <li>계절 주제: 겨울 낙상, 여름 탈수, 명절 방문 체크리스트</li>
+    <li>어르신과 함께 보는 콘텐츠: 띠별 운세, 추억 이야기</li>
+  </ul>
+</div></section>
+
+<section class="band prices" id="faq"><div class="wrap">
+  <h2>자주 묻는 질문</h2>
+  <div class="faqs">
+    <details><summary>인천이 아닌 지역도 가능한가요?</summary><p>네. 전국 어디든 가능합니다. 상담, 샘플, 매주 검수와 전달을 모두 전화·카카오톡·이메일로 하기 때문에 찾아뵙지 않아도 됩니다. 영상과 글에는 원장님 센터가 있는 지역 이름이 들어갑니다. 장기요양 제도 안내는 전국 공통 기준으로 만들고, 지역마다 다른 지원 사업은 원장님께 확인받아 넣습니다.</p></details>
+    <details><summary>SNS 계정이 하나도 없는데 시작할 수 있나요?</summary><p>네. 기본 요금제로 카카오톡 채널과 인스타그램부터 시작하시길 권해드립니다. 계정 만드는 방법도 안내해 드립니다.</p></details>
+    <details><summary>콘텐츠 주제를 직접 정할 수 있나요?</summary><p>매달 주제 목록을 먼저 보내드리고, 바꾸고 싶은 주제가 있으면 반영합니다. 센터 행사나 채용 공고도 주제로 넣을 수 있습니다.</p></details>
+    <details><summary>다른 센터와 같은 영상이 올라가지 않나요?</summary><p>주제가 같아도 문장, 화면 구성, 센터 정보를 센터마다 다르게 만듭니다. 또 시·군·구마다 한 센터만 받기 때문에 같은 지역에서 겹치지 않습니다.</p></details>
+    <details><summary>만든 콘텐츠는 해지 후에도 쓸 수 있나요?</summary><p>네. 이미 받으신 콘텐츠는 해지 후에도 센터 홍보용으로 계속 쓰실 수 있습니다.</p></details>
+    <details><summary>문의나 상담이 늘어나는 것을 보장하나요?</summary><p>보장하지 않습니다. 꾸준히 올라가는 콘텐츠는 센터를 알리는 데 도움이 되지만, 결과는 지역과 채널 상황에 따라 다릅니다. 프리미엄에서는 매달 조회수와 반응을 정리해 드립니다.</p></details>
+  </div>
+</div></section>
+
+<section class="band ask" id="ask"><div class="wrap">
+  <div>
+    <h2>시범 고객 3곳을 먼저 모십니다</h2>
+    <p>첫 달은 표준 요금제를 반값에 진행합니다. 대신 한 달 뒤 솔직한 후기를 부탁드립니다. 전화나 카카오톡으로 편하게 문의해 주세요. 오른쪽 문구를 복사해 보내 주시면 더 빨리 안내드립니다.</p>
+    <div class="contact">
+      <a class="line" href="tel:0327158242"><span>전화</span><b>032-715-8242</b></a>
+      <a class="line" href="https://pf.kakao.com/_xgsxmxnX/chat"><span>카카오톡</span><b>부평다온재가복지센터 채널</b></a>
+    </div>
+    <div class="btns"><a class="cta" href="https://pf.kakao.com/_xgsxmxnX/chat">카카오톡으로 문의</a><button class="cta ghost" id="copy" type="button">문의 문구 복사</button><span id="copied" role="status"></span></div>
+  </div>
+  <div class="msg" id="msgText">안녕하세요, 콘텐츠 구독 서비스 문의드립니다.
+센터 이름:
+지역(시·도 / 시·군·구):
+운영 중인 채널: 인스타 / 유튜브 / 카카오톡 채널 / 블로그
+관심 요금제: 기본 / 표준 / 프리미엄
+통화 가능한 시간:</div>
+</div></section>
+
+<footer><div class="wrap">다온 콘텐츠 구독(가칭) · 운영 부평다온재가복지센터 · 인천 부평 · 문의 032-715-8242, 카카오톡 채널 부평다온재가복지센터 · 요금과 구성은 확정 전 안내용입니다.</div></footer>
+
+<script>
+{
+  const btn = document.getElementById('copy');
+  const out = document.getElementById('copied');
+  const text = document.getElementById('msgText').textContent;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      out.textContent = '복사했습니다. 문자나 카톡에 붙여넣어 주세요.';
+    } catch (err) {
+      out.textContent = '복사가 막혀 있어요. 오른쪽 문구를 길게 눌러 복사해 주세요.';
+    }
+  });
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
