@@ -69,6 +69,15 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
 .calc-bar.over i{background:var(--sun)}
 .calc-msg{font-size:.98rem}
 .calc-msg.over{background:var(--fill);border-radius:10px;padding:12px 14px}
+.calc-split{background:var(--surface);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.calc-split div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.calc-split span{color:var(--muted);font-size:.95rem;line-height:1.4}
+.calc-split b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-split .ov.on{background:var(--fill);margin:0 -8px;padding:6px 8px;border-radius:8px}
+.calc-split .ov.on span{color:var(--ink)}
+.calc-split .eq{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.calc-split .eq span{color:var(--ink);font-weight:700}
+.calc-sub{display:grid;gap:22px}
 .calc-notes{margin:24px 0 0;padding-left:1.1em;color:var(--muted);font-size:.95rem;display:grid;gap:6px}
 .calc-table{margin-top:20px}
 .calc-table summary{cursor:pointer;font-weight:700;color:var(--pine);margin-bottom:12px}
@@ -116,6 +125,7 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
 </form>
 <div class="calc-result" id="result" role="status" aria-live="polite">
 <div><p>한 달 예상 본인부담금</p><p class="calc-pay" id="pay">-</p><p class="calc-hint" id="sum"></p></div>
+<div class="calc-split"><div><span id="in-t">급여 적용분 (한도 안, 15%)</span><b id="in">-</b></div><div class="ov" id="ov-row"><span>한도 초과분 (전액 본인부담)</span><b id="ov">-</b></div><div class="eq"><span>본인부담금 합계</span><b id="eq">-</b></div></div>
 <div id="wage" hidden><p>가족이 받는 급여 (공제 전)</p><p class="calc-pay wage-pay" id="wage-pay"></p><p class="calc-hint" id="wage-sum"></p></div>
 <div class="calc-bar" id="bar" aria-hidden="true"><i></i></div>
 <dl><dt id="tv-t">방문요양 금액</dt><dd id="tv"></dd><dt id="tf-t">가족요양 금액</dt><dd id="tf"></dd><dt id="tb-t">방문목욕 금액</dt><dd id="tb"></dd><dt id="td-t">주야간보호 금액</dt><dd id="td"></dd><dt>한 달 전체 이용금액</dt><dd id="total"></dd><dt>등급별 월 한도액</dt><dd id="limit"></dd><dt>장기요양보험 부담</dt><dd id="gov"></dd></dl>
@@ -184,7 +194,10 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
     var tv=V?FEE[m]*(n-sun-hol)+plus(FEE[m],SUN)*sun+plus(FEE[m],HOL)*hol:0, tf=F?FEE[t]*fam:0, tb=B?BATH[bt]*nb:0, td=Dc?DAY[dt][g-1]*nd:0;
     var many=V+F+B+Dc>1;
     part('tv',V&&many);part('tf',F&&many);part('tb',B&&many);part('td',Dc&&many);
-    var total=tv+tf+tb+td,limit=LIMIT[g],over=Math.max(0,total-limit),pay=share(total-over,r)+over;
+    var total=tv+tf+tb+td,limit=LIMIT[g],over=Math.max(0,total-limit),inside=share(total-over,r),pay=inside+over;
+    $('in-t').textContent='급여 적용분 (한도 안, '+(r?r+'%':'면제')+')';
+    $('in').textContent=won(inside);$('ov').textContent=won(over);$('eq').textContent=won(pay);
+    $('ov-row').className='ov'+(over?' on':'');
     $('fam-hint').textContent=(t===60?'기본은 하루 60분입니다.':'90분은 65세 이상 요양보호사가 배우자를 돌보거나, 치매 진단이나 진료가 있으면서 정해진 행동 증상이 공단 조사에 기록된 경우에 해당합니다.')+(g===5?' 5등급은 돌보는 가족이 치매전문교육을 마쳐야 합니다.':'');
     $('fam-max').textContent=t===60?'60분은 한 달 20일까지 인정됩니다.':'90분은 한 달 20일을 넘어도 인정됩니다.';
     $('pay').textContent=$('dock').textContent=won(pay);
