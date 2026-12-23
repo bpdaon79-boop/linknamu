@@ -1,5 +1,5 @@
 /* 인터넷이 되면 최신 화면, 안 되면 저장해 둔 화면. 금액이 바뀌면 다음에 열 때 바로 반영된다. */
-var C='calc-b6e62ef7', F=['/calc','/calc.webmanifest','/calc-icons/192.png','/logo.png'];
+var C='calc-d2a0fb56', F=['/calc','/calc.webmanifest','/calc-icons/192.png','/logo.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('calc-')===0&&n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
