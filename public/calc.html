@@ -110,6 +110,8 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
 <div class="box" id="box-v"><h2>방문요양</h2>
 <fieldset><legend>한 번 방문하는 시간</legend><div class="chips" id="mins"></div><p class="calc-hint" id="mins-hint"></p></fieldset>
 <div><label class="calc-label" for="n">한 달 방문 횟수</label><div class="count"><button type="button" data-step="-1" data-for="n" aria-label="방문 횟수 줄이기">−</button><input id="n" type="number" inputmode="numeric" min="0" max="31" value="20"><span>회</span><button type="button" data-step="1" data-for="n" aria-label="방문 횟수 늘리기">+</button></div><div class="presets"><button type="button" data-n="9" data-for="n">주 2회 (약 9회)</button><button type="button" data-n="13" data-for="n">주 3회 (약 13회)</button><button type="button" data-n="22" data-for="n">주 5회 (약 22회)</button></div></div>
+<div class="sub"><fieldset><legend>짧게 더 방문하기 (월 한도 맞추기)</legend><div class="chips"><label><input type="radio" name="m2" value="30"><span>30분</span></label><label><input type="radio" name="m2" value="60" checked><span>1시간</span></label></div><p class="calc-hint">한도가 남을 때 30분이나 1시간 방문을 더해 한도를 맞춥니다.</p></fieldset>
+<div><label class="calc-label" for="n2">추가 방문 횟수</label><div class="count"><button type="button" data-step="-1" data-for="n2" aria-label="추가 방문 횟수 줄이기">−</button><input id="n2" type="number" inputmode="numeric" min="0" max="31" value="0"><span>회</span><button type="button" data-step="1" data-for="n2" aria-label="추가 방문 횟수 늘리기">+</button></div><div class="presets"><button type="button" id="fill">남은 한도 채우기</button></div><p class="calc-hint" id="fill-hint"></p></div></div>
 <details><summary>일요일이나 공휴일에도 이용하시나요?</summary><p class="calc-hint">위 횟수 가운데 일요일과 공휴일이 몇 번인지 적어 주세요. 일요일은 30%, 공휴일과 5월 1일은 60%가 더해집니다. 일요일이 공휴일이면 공휴일에만 적어 주세요.</p>
 <div class="calc-extra"><div><label class="calc-label" for="sun">일요일</label><div class="count"><button type="button" data-step="-1" data-for="sun" aria-label="일요일 횟수 줄이기">−</button><input id="sun" type="number" inputmode="numeric" min="0" max="31" value="0"><span>회</span><button type="button" data-step="1" data-for="sun" aria-label="일요일 횟수 늘리기">+</button></div></div><div><label class="calc-label" for="hol">공휴일</label><div class="count"><button type="button" data-step="-1" data-for="hol" aria-label="공휴일 횟수 줄이기">−</button><input id="hol" type="number" inputmode="numeric" min="0" max="31" value="0"><span>회</span><button type="button" data-step="1" data-for="hol" aria-label="공휴일 횟수 늘리기">+</button></div></div></div></details></div>
 <div class="box" id="box-f"><h2>가족요양</h2>
@@ -190,19 +192,21 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
     $('box-v').hidden=!V;$('box-f').hidden=!F;
     var B=$('use-b').checked,Dc=$('use-d').checked,bt=val('bt'),dt=num('dt');
     $('box-b').hidden=!B;$('box-d').hidden=!Dc;
-    var n=clamp($('n'),g===5||m>180?31:93),hol=clamp($('hol'),n),sun=clamp($('sun'),n-hol),fam=clamp($('fam'),t===60?20:31),nb=clamp($('nb'),31),nd=clamp($('nd'),31);
-    var tv=V?FEE[m]*(n-sun-hol)+plus(FEE[m],SUN)*sun+plus(FEE[m],HOL)*hol:0, tf=F?FEE[t]*fam:0, tb=B?BATH[bt]*nb:0, td=Dc?DAY[dt][g-1]*nd:0;
+    var n=clamp($('n'),g===5||m>180?31:93),hol=clamp($('hol'),n),sun=clamp($('sun'),n-hol),fam=clamp($('fam'),t===60?20:31),m2=num('m2'),n2=clamp($('n2'),31),nb=clamp($('nb'),31),nd=clamp($('nd'),31);
+    var tv=V?FEE[m]*(n-sun-hol)+plus(FEE[m],SUN)*sun+plus(FEE[m],HOL)*hol+FEE[m2]*n2:0, tf=F?FEE[t]*fam:0, tb=B?BATH[bt]*nb:0, td=Dc?DAY[dt][g-1]*nd:0;
     var many=V+F+B+Dc>1;
     part('tv',V&&many);part('tf',F&&many);part('tb',B&&many);part('td',Dc&&many);
     var total=tv+tf+tb+td,limit=LIMIT[g],over=Math.max(0,total-limit),inside=share(total-over,r),pay=inside+over;
+    var left=limit-total;
+    $('fill-hint').textContent=left>=FEE[30]?'남은 한도 '+won(left)+'으로 30분은 '+Math.floor(left/FEE[30])+'회, 1시간은 '+Math.floor(left/FEE[60])+'회 더 이용할 수 있습니다.':over?'월 한도를 '+won(over)+' 넘었습니다.'+(n2?' [남은 한도 채우기]를 누르면 추가 방문을 한도 안으로 줄입니다.':''):'남은 한도로는 30분 방문도 더 넣을 수 없습니다.';
     $('in-t').textContent='급여 적용분 (한도 안, '+(r?r+'%':'면제')+')';
     $('in').textContent=won(inside);$('ov').textContent=won(over);$('eq').textContent=won(pay);
     $('ov-row').className='ov'+(over?' on':'');
     $('fam-hint').textContent=(t===60?'기본은 하루 60분입니다.':'90분은 65세 이상 요양보호사가 배우자를 돌보거나, 치매 진단이나 진료가 있으면서 정해진 행동 증상이 공단 조사에 기록된 경우에 해당합니다.')+(g===5?' 5등급은 돌보는 가족이 치매전문교육을 마쳐야 합니다.':'');
     $('fam-max').textContent=t===60?'60분은 한 달 20일까지 인정됩니다.':'90분은 한 달 20일을 넘어도 인정됩니다.';
     $('pay').textContent=$('dock').textContent=won(pay);
-    $('sum').textContent=[g+'등급',r?'본인부담 '+r+'%':'면제'].concat(V?'방문요양 '+name(m)+' × '+n+'회':[],F?'가족요양 '+t+'분 × '+fam+'일':[],B?'방문목욕 '+nb+'회':[],Dc?'주야간보호 '+DAYNAME[dt]+' × '+nd+'일':[]).join(' · ');
-    $('tv').textContent=won(tv);$('tf').textContent=won(tf);$('tb').textContent=won(tb);$('td').textContent=won(td);$('total').textContent=won(total);$('limit').textContent=won(limit);$('gov').textContent=won(total-pay);
+    $('sum').textContent=[g+'등급',r?'본인부담 '+r+'%':'면제'].concat(V?'방문요양 '+name(m)+' × '+n+'회'+(n2?' + '+name(m2)+' × '+n2+'회':''):[],F?'가족요양 '+t+'분 × '+fam+'일':[],B?'방문목욕 '+nb+'회':[],Dc?'주야간보호 '+DAYNAME[dt]+' × '+nd+'일':[]).join(' · ');
+    $('tv').textContent=won(tv);$('tf').textContent=won(tf);$('tb').textContent=won(tb);$('td').textContent=won(td);$('total').textContent=won(total);$('total').setAttribute('data-v',total);$('limit').textContent=won(limit);$('gov').textContent=won(total-pay);
     $('bar').className='calc-bar'+(over?' over':'');$('bar').firstChild.style.width=Math.min(100,total/limit*100)+'%';
     $('msg').className='calc-msg'+(over?' over':'');
     $('msg').textContent=over?'월 한도액을 '+won(over)+' 넘었습니다. 넘은 금액은 전액 본인이 부담하며, 위 금액에 들어 있습니다.':'월 한도액 안에서 이용하실 수 있습니다. 한도가 '+won(limit-total)+' 남습니다.';
@@ -217,7 +221,7 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
     if(e.target.name==='s'&&val('s')==='b'&&Number($('n').value)+Number($('fam').value)>31)$('n').value=9;
     run()});
   form.addEventListener('focusout',run);
-  form.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var el=$(b.getAttribute('data-for'));el.value=b.hasAttribute('data-n')?b.getAttribute('data-n'):Number(el.value)+Number(b.getAttribute('data-step'));run()});
+  form.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='fill'){run();var e2=$('n2'),f=FEE[num('m2')],base=Number($('total').getAttribute('data-v'))-f*Number(e2.value);e2.value=Math.min(31,Math.max(0,Math.floor((LIMIT[num('g')]-base)/f)));run();return}var el=$(b.getAttribute('data-for'));el.value=b.hasAttribute('data-n')?b.getAttribute('data-n'):Number(el.value)+Number(b.getAttribute('data-step'));run()});
   readWage();$('wage-box').open=!wage[60]&&!wage[90];
   drawMins(3,180);run();
 })();
