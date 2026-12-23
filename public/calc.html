@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>본인부담금 계산기 2027</title><meta name="robots" content="noindex">
 <meta name="theme-color" content="#2f5d4a">
-<meta name="description" content="2027년 예정 금액으로 방문요양과 가족요양의 한 달 본인부담금을 계산합니다.">
+<meta name="description" content="2027년 예정 금액으로 방문요양·가족요양·방문목욕·주야간보호의 한 달 본인부담금을 계산합니다.">
 <meta property="og:title" content="본인부담금 계산기 | 부평다온재가복지센터"><meta property="og:image" content="https://link.bpdaon.co.kr/calc-icons/512.png">
 <meta name="apple-mobile-web-app-title" content="본인부담 계산기">
 <link rel="manifest" href="/calc.webmanifest"><link rel="icon" type="image/png" href="/calc-icons/192.png"><link rel="apple-touch-icon" href="/calc-icons/180.png">
@@ -74,7 +74,10 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
 .calc-table summary{cursor:pointer;font-weight:700;color:var(--pine);margin-bottom:12px}
 @media (max-width:820px){.calc{grid-template-columns:1fr}.calc-result{position:static}}
 @media (max-width:520px){.calc-form,.calc-result{padding:20px 16px}.calc-extra{grid-template-columns:1fr}}
-.calc-result{top:16px} .calc-msg.over+.calc-msg.over{margin-top:-6px}
+.calc-result{top:16px} .sub{display:grid;gap:22px} .calc-msg.over+.calc-msg.over{margin-top:-6px}
+.wage{font-weight:700;display:block}.wage span{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:400}
+.wage input{font:inherit;font-weight:700;font-size:1.15rem;width:7em;text-align:right;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+#wage{border-top:1px solid var(--line);padding-top:14px}.calc-result .wage-pay{font-size:1.6rem;color:var(--ink)}#dock-wage{display:block;font-weight:700}
 .dock{display:none}
 .inst{margin-bottom:20px}
 .inst button{display:flex;align-items:center;gap:14px;width:100%;font:inherit;text-align:left;color:var(--sun-ink);background:var(--sun);border:0;border-radius:16px;padding:12px 16px;cursor:pointer}
@@ -86,11 +89,8 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
 .calc-result .calc-pay{font-size:2rem}
 .dock{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;inset:auto 0 0;z-index:5;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--pine);color:var(--bg);text-decoration:none}
 .dock span{font-size:.92rem;line-height:1.35}.dock b{font-size:1.55rem;white-space:nowrap;font-variant-numeric:tabular-nums}}
-.wage{font-weight:700;display:block}.wage span{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:400}
-.wage input{font:inherit;font-weight:700;font-size:1.15rem;width:7em;text-align:right;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
-#wage{border-top:1px solid var(--line);padding-top:14px}.calc-result .wage-pay{font-size:1.6rem;color:var(--ink)}#dock-wage{display:block;font-weight:700}
 </style></head><body><div class="wrap">
-<header><img src="/logo.png" alt=""><div><h1>2027년 월 본인부담금 계산기</h1><p>부평다온재가복지센터 · 방문요양과 가족요양 · 2027년 예정 금액</p></div></header>
+<header><img src="/logo.png" alt=""><div><h1>2027년 월 본인부담금 계산기</h1><p>부평다온재가복지센터 · 방문요양·가족요양·방문목욕·주야간보호 · 2027년 예정 금액</p></div></header>
 <div class="inst" id="inst" hidden><button type="button" id="inst-btn"><img src="/calc-icons/192.png" alt=""><span><b>휴대폰에 앱으로 설치하기</b><small>홈 화면 아이콘으로 바로 열 수 있어요</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></i></button>
 <div id="inst-how" role="status" hidden></div></div>
 <div class="calc">
@@ -107,21 +107,28 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
 <fieldset><legend>하루 인정 시간</legend><div class="chips"><label><input type="radio" name="t" value="60" checked><span>60분 (기본)</span></label><label><input type="radio" name="t" value="90"><span>90분 (조건 해당)</span></label></div><p class="calc-hint" id="fam-hint"></p></fieldset>
 <div><label class="calc-label" for="fam">한 달 이용 일수</label><div class="count"><button type="button" data-step="-1" data-for="fam" aria-label="가족요양 일수 줄이기">−</button><input id="fam" type="number" inputmode="numeric" min="0" max="20" value="20"><span>일</span><button type="button" data-step="1" data-for="fam" aria-label="가족요양 일수 늘리기">+</button></div><p class="calc-hint" id="fam-max"></p></div>
 <details id="wage-box"><summary>하루 급여 적기</summary><div class="calc-extra"><label class="wage">60분 하루 급여<span><input id="w60" type="number" inputmode="numeric" min="0" max="500000" autocomplete="off">원</span></label><label class="wage">90분 하루 급여<span><input id="w90" type="number" inputmode="numeric" min="0" max="500000" autocomplete="off">원</span></label></div><p class="calc-hint" id="wage-hint"></p></details></div>
+<div class="box" id="box-x"><h2>함께 이용하는 서비스</h2>
+<fieldset><legend>방문목욕이나 주야간보호도 이용하시면 체크해 주세요</legend><div class="chips"><label><input type="checkbox" id="use-b"><span>방문목욕</span></label><label><input type="checkbox" id="use-d"><span>주야간보호</span></label></div></fieldset>
+<div class="sub" id="box-b" hidden><fieldset><legend>방문목욕 방법</legend><div class="chips"><label><input type="radio" name="bt" value="n" checked><span>차량 없이 (집 욕실)</span></label><label><input type="radio" name="bt" value="h"><span>목욕차량 (집 안에서)</span></label><label><input type="radio" name="bt" value="c"><span>목욕차량 (차 안에서)</span></label></div></fieldset>
+<div><label class="calc-label" for="nb">한 달 목욕 횟수</label><div class="count"><button type="button" data-step="-1" data-for="nb" aria-label="목욕 횟수 줄이기">−</button><input id="nb" type="number" inputmode="numeric" min="0" max="31" value="4"><span>회</span><button type="button" data-step="1" data-for="nb" aria-label="목욕 횟수 늘리기">+</button></div><div class="presets"><button type="button" data-n="4" data-for="nb">주 1회 (약 4회)</button><button type="button" data-n="9" data-for="nb">주 2회 (약 9회)</button></div></div></div>
+<div class="sub" id="box-d" hidden><fieldset><legend>주야간보호 하루 이용 시간</legend><div class="chips"><label><input type="radio" name="dt" value="3"><span>3~6시간</span></label><label><input type="radio" name="dt" value="6"><span>6~8시간</span></label><label><input type="radio" name="dt" value="8" checked><span>8~10시간</span></label><label><input type="radio" name="dt" value="10"><span>10~13시간</span></label><label><input type="radio" name="dt" value="13"><span>13시간 넘게</span></label></div></fieldset>
+<div><label class="calc-label" for="nd">한 달 이용 일수</label><div class="count"><button type="button" data-step="-1" data-for="nd" aria-label="주야간보호 일수 줄이기">−</button><input id="nd" type="number" inputmode="numeric" min="0" max="31" value="20"><span>일</span><button type="button" data-step="1" data-for="nd" aria-label="주야간보호 일수 늘리기">+</button></div><div class="presets"><button type="button" data-n="13" data-for="nd">주 3회 (약 13일)</button><button type="button" data-n="22" data-for="nd">주 5회 (약 22일)</button></div><p class="calc-hint">식사·간식비 같은 비급여와 차량 이동 가산은 넣지 않았습니다. 실제로는 조금 더 나올 수 있습니다.</p></div></div></div>
 </form>
 <div class="calc-result" id="result" role="status" aria-live="polite">
 <div><p>한 달 예상 본인부담금</p><p class="calc-pay" id="pay">-</p><p class="calc-hint" id="sum"></p></div>
 <div id="wage" hidden><p>가족이 받는 급여 (공제 전)</p><p class="calc-pay wage-pay" id="wage-pay"></p><p class="calc-hint" id="wage-sum"></p></div>
 <div class="calc-bar" id="bar" aria-hidden="true"><i></i></div>
-<dl><dt class="both">방문요양 금액</dt><dd class="both" id="tv"></dd><dt class="both">가족요양 금액</dt><dd class="both" id="tf"></dd><dt>한 달 전체 이용금액</dt><dd id="total"></dd><dt>등급별 월 한도액</dt><dd id="limit"></dd><dt>장기요양보험 부담</dt><dd id="gov"></dd></dl>
+<dl><dt id="tv-t">방문요양 금액</dt><dd id="tv"></dd><dt id="tf-t">가족요양 금액</dt><dd id="tf"></dd><dt id="tb-t">방문목욕 금액</dt><dd id="tb"></dd><dt id="td-t">주야간보호 금액</dt><dd id="td"></dd><dt>한 달 전체 이용금액</dt><dd id="total"></dd><dt>등급별 월 한도액</dt><dd id="limit"></dd><dt>장기요양보험 부담</dt><dd id="gov"></dd></dl>
 <p class="calc-msg" id="msg"></p><p class="calc-msg over" id="days" hidden></p>
 </div></div>
 <ul class="calc-notes">
 <li>보건복지부가 2026년 10월 30일에 발표한 2027년 예정 금액입니다. 최종 고시가 나오면 다시 확인해 주세요.</li>
 <li>어르신이 내시는 본인부담금입니다. 가족이 받는 급여와는 따로 계산합니다.</li>
-<li>가족요양과 일반 방문요양은 같은 날 함께 이용할 수 없고, 날짜를 나누면 같은 달에 이용할 수 있습니다. 두 금액은 한 월 한도액에서 합산합니다.</li>
+<li>가족요양과 일반 방문요양은 같은 날 함께 이용할 수 없고, 날짜를 나누면 같은 달에 이용할 수 있습니다. 방문요양·가족요양·방문목욕·주야간보호 금액은 모두 한 월 한도액에서 합산합니다.</li>
 <li>가족요양은 야간과 휴일에도 더 붙는 금액이 없습니다.</li>
 <li>월 한도액을 넘은 금액은 감경이나 면제 대상이어도 전액 본인이 부담합니다.</li>
-<li>방문목욕, 방문간호, 주야간보호, 단기보호와 밤 10시부터 새벽 6시까지의 가산은 계산에 들어 있지 않습니다. 실제 청구액은 조금 다를 수 있습니다.</li>
+<li>주야간보호의 식사재료비·간식비 같은 비급여는 본인이 따로 내며 계산에 없습니다.</li>
+<li>방문간호, 단기보호, 주야간보호 차량 이동 가산, 밤 10시부터 새벽 6시까지의 가산은 계산에 들어 있지 않습니다. 실제 청구액은 조금 다를 수 있습니다.</li>
 </ul>
 <a class="tel" href="tel:0327158242">전화 상담 032-715-8242</a></div>
 <a class="dock" href="#result"><span>한 달 예상<br>본인부담금<em id="dock-wage" style="font-style:normal" hidden></em></span><b id="dock"></b></a>
@@ -132,6 +139,11 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
   var FEE={30:18110,60:26280,90:35420,120:45080,150:52560,180:59190,210:65940,240:72740};
   var LIMIT={1:2891400,2:2682300,3:1586300,4:1462000,5:1254900};
   var SUN=30, HOL=60;
+  /* 방문목욕 1회 금액, 주야간보호 하루 금액(1~5등급 순서). 근거: 같은 보도자료 붙임2 ③주야간보호 ⑥방문목욕 */
+  var BATH={n:51870,h:83070,c:92140};
+  var DAY={3:[43300,40090,37000,35320,33640],6:[58040,53760,49630,47930,46230],8:[72190,66870,61750,60060,58350],10:[79530,73670,68070,66350,64660],13:[85280,79000,72990,71290,69610]};
+  var DAYNAME={3:'3~6시간',6:'6~8시간',8:'8~10시간',10:'10~13시간',13:'13시간 넘게'};
+  function part(id,on){$(id).hidden=$(id+'-t').hidden=!on}
   var $=function(i){return document.getElementById(i)}, form=$('calc-form');
   var won=function(n){return n.toLocaleString('ko-KR')+'원'};
   var name=function(m){return m<60?m+'분':(m-m%60)/60+'시간'+(m%60?' '+m%60+'분':'')};
@@ -149,32 +161,35 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:22px} header img{w
     return v;
   }
   var KEY='calc-wage', wage={}, canSave=true;
-  try{wage=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){canSave=false}
+  try{wage=JSON.parse(localStorage.getItem(KEY))||wage}catch(e){canSave=false}
   [60,90].forEach(function(t){if(wage[t])$('w'+t).value=wage[t]});
   function readWage(){
     [60,90].forEach(function(t){var v=Math.floor(Number($('w'+t).value));wage[t]=v>0&&v<=500000?v:0});
     try{localStorage.setItem(KEY,JSON.stringify(wage));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){canSave=false}
-    $('wage-hint').textContent=canSave?'이 휴대폰에만 저장되고 인터넷으로 보내지 않습니다. 한 번만 적으시면 됩니다.':'이 브라우저에서는 저장되지 않아 열 때마다 적으셔야 합니다.';
+    $('wage-hint').textContent=canSave?'이 기기에만 저장되고 인터넷으로 보내지 않습니다. 금액이 바뀌면 여기만 고치세요.':'이 브라우저에서는 저장되지 않아 열 때마다 적으셔야 합니다.';
   }
   function showWage(on,t,days){
     var w=on?wage[t]||0:0;
-    $('wage').hidden=!on;$('dock-wage').hidden=!w;
+    $('wage').hidden=!on;
     $('wage-pay').textContent=w?won(w*days):'금액을 적어 주세요';
     $('wage-sum').textContent=w?t+'분 '+won(w)+' × '+days+'일. 본인부담금과는 따로입니다.':'가족요양 칸의 "하루 급여 적기"에 한 번만 적으시면 됩니다.';
-    $('dock-wage').textContent='가족 급여 '+won(w*days);
+    if($('dock-wage')){$('dock-wage').hidden=!w;$('dock-wage').textContent='가족 급여 '+won(w*days)}
   }
   function run(){
     var s=val('s'),g=num('g'),r=num('r'),m=num('m'),t=num('t'),V=s!=='f',F=s!=='v';
     $('box-v').hidden=!V;$('box-f').hidden=!F;
-    document.querySelectorAll('.both').forEach(function(e){e.hidden=s!=='b'});
-    var n=clamp($('n'),g===5||m>180?31:93),hol=clamp($('hol'),n),sun=clamp($('sun'),n-hol),fam=clamp($('fam'),t===60?20:31);
-    var tv=V?FEE[m]*(n-sun-hol)+plus(FEE[m],SUN)*sun+plus(FEE[m],HOL)*hol:0, tf=F?FEE[t]*fam:0;
-    var total=tv+tf,limit=LIMIT[g],over=Math.max(0,total-limit),pay=share(total-over,r)+over;
+    var B=$('use-b').checked,Dc=$('use-d').checked,bt=val('bt'),dt=num('dt');
+    $('box-b').hidden=!B;$('box-d').hidden=!Dc;
+    var n=clamp($('n'),g===5||m>180?31:93),hol=clamp($('hol'),n),sun=clamp($('sun'),n-hol),fam=clamp($('fam'),t===60?20:31),nb=clamp($('nb'),31),nd=clamp($('nd'),31);
+    var tv=V?FEE[m]*(n-sun-hol)+plus(FEE[m],SUN)*sun+plus(FEE[m],HOL)*hol:0, tf=F?FEE[t]*fam:0, tb=B?BATH[bt]*nb:0, td=Dc?DAY[dt][g-1]*nd:0;
+    var many=V+F+B+Dc>1;
+    part('tv',V&&many);part('tf',F&&many);part('tb',B&&many);part('td',Dc&&many);
+    var total=tv+tf+tb+td,limit=LIMIT[g],over=Math.max(0,total-limit),pay=share(total-over,r)+over;
     $('fam-hint').textContent=(t===60?'기본은 하루 60분입니다.':'90분은 65세 이상 요양보호사가 배우자를 돌보거나, 치매 진단이나 진료가 있으면서 정해진 행동 증상이 공단 조사에 기록된 경우에 해당합니다.')+(g===5?' 5등급은 돌보는 가족이 치매전문교육을 마쳐야 합니다.':'');
     $('fam-max').textContent=t===60?'60분은 한 달 20일까지 인정됩니다.':'90분은 한 달 20일을 넘어도 인정됩니다.';
     $('pay').textContent=$('dock').textContent=won(pay);
-    $('sum').textContent=[g+'등급',r?'본인부담 '+r+'%':'면제'].concat(V?'방문요양 '+name(m)+' × '+n+'회':[],F?'가족요양 '+t+'분 × '+fam+'일':[]).join(' · ');
-    $('tv').textContent=won(tv);$('tf').textContent=won(tf);$('total').textContent=won(total);$('limit').textContent=won(limit);$('gov').textContent=won(total-pay);
+    $('sum').textContent=[g+'등급',r?'본인부담 '+r+'%':'면제'].concat(V?'방문요양 '+name(m)+' × '+n+'회':[],F?'가족요양 '+t+'분 × '+fam+'일':[],B?'방문목욕 '+nb+'회':[],Dc?'주야간보호 '+DAYNAME[dt]+' × '+nd+'일':[]).join(' · ');
+    $('tv').textContent=won(tv);$('tf').textContent=won(tf);$('tb').textContent=won(tb);$('td').textContent=won(td);$('total').textContent=won(total);$('limit').textContent=won(limit);$('gov').textContent=won(total-pay);
     $('bar').className='calc-bar'+(over?' over':'');$('bar').firstChild.style.width=Math.min(100,total/limit*100)+'%';
     $('msg').className='calc-msg'+(over?' over':'');
     $('msg').textContent=over?'월 한도액을 '+won(over)+' 넘었습니다. 넘은 금액은 전액 본인이 부담하며, 위 금액에 들어 있습니다.':'월 한도액 안에서 이용하실 수 있습니다. 한도가 '+won(limit-total)+' 남습니다.';

@@ -2,7 +2,7 @@
   "id": "/calc",
   "name": "본인부담금 계산기 2027",
   "short_name": "본인부담 계산기",
-  "description": "방문요양과 가족요양의 한 달 본인부담금 계산",
+  "description": "방문요양·가족요양·방문목욕·주야간보호의 한 달 본인부담금 계산",
   "lang": "ko",
   "start_url": "/calc",
   "scope": "/calc",
